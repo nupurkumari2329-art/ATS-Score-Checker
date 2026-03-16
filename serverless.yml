@@ -1,0 +1,34 @@
+service: ats-microservice
+
+provider:
+  name: aws
+  runtime: python3.10
+  region: ap-south-1
+  environment:
+    ATS_API_KEY: ${env:ATS_API_KEY}
+    ATS_BASE_URL: ${env:ATS_BASE_URL}
+
+functions:
+  getJobs:
+    handler: handlers/jobs.get_jobs
+    events:
+      - http:
+          path: jobs
+          method: get
+
+  createCandidate:
+    handler: handlers/candidates.create_candidate
+    events:
+      - http:
+          path: candidates
+          method: post
+
+  getApplications:
+    handler: handlers/applications.get_applications
+    events:
+      - http:
+          path: applications
+          method: get
+
+plugins:
+  - serverless-offline

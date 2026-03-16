@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ATS Score Checker</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    textarea { width: 100%; height: 100px; margin-bottom: 10px; }
+    button { padding: 10px 20px; }
+    #result { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>ATS Resume Scoring</h1>
+  
+  <label>Paste Resume:</label>
+  <textarea id="resume" placeholder="Paste your resume here"></textarea>
+  
+  <label>Paste Job Description:</label>
+  <textarea id="job" placeholder="Paste the job description here"></textarea>
+  
+  <button onclick="checkATS()">Check Score</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    async function checkATS() {
+      const resume = document.getElementById("resume").value;
+      const job = document.getElementById("job").value;
+
+      const res = await fetch('http://localhost:3000/ats', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({resumeText: resume, jobDescription: job})
+      });
+
+      const data = await res.json();
+      document.getElementById("result").innerText = 
+        `ATS Score: ${data.atsScore}%  | Matched Words: ${data.matchedWords} / ${data.totalWords}`;
+    }
+  </script>
+</body>
+</html>

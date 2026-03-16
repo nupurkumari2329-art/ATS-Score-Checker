@@ -1,0 +1,7 @@
+POST http://localhost:3000/ats
+Content-Type: application/json
+
+{
+  "resumeText": "Experienced Python developer with AI and Machine Learning",
+  "jobDescription": "Looking for Python developer with AI and Machine Learning experience"
+}
